@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c35">
+    <meta name="description" content="端末内の音声ファイルで学べる、オフライン対応の語学学習プレーヤー">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>ことばプレーヤー</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <button id="install-button" class="install-button" type="button" hidden>アプリをインストール</button>
+      </header>
+
+      <section class="player-card" aria-label="音声プレーヤー">
+        <div class="track-heading">
+          <div class="track-icon" aria-hidden="true"><span>♫</span></div>
+          <div class="track-meta">
+            <p class="section-label">NOW PLAYING</p>
+            <h2 id="track-name">音声ファイルを選んでください</h2>
+            <p id="track-info" class="track-info">MP3 / M4A / WAV / AAC</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <input id="seek-bar" class="seek-bar" type="range" min="0" max="0" value="0" step="0.1" aria-label="再生位置" disabled>
+          <div class="time-row">
+            <span id="current-time">0:00</span>
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="back-button" class="skip-button" type="button" aria-label="5秒戻る" disabled>↶<span>5秒</span></button>
+          <button id="play-button" class="play-button" type="button" aria-label="再生" disabled>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+          </button>
+          <button id="forward-button" class="skip-button" type="button" aria-label="5秒進む" disabled>↷<span>5秒</span></button>
+        </div>
+
+        <div class="controls-row">
+          <div class="speed-control">
+            <label for="speed-select">再生速度</label>
+            <select id="speed-select" aria-label="再生速度">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="1.75">1.75x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+          <p class="pitch-note"><span aria-hidden="true">↗</span> 音程を保ったまま再生</p>
+        </div>
+
+        <div class="ab-panel">
+          <div class="ab-heading">
+            <div>
+              <p class="section-label">A-B REPEAT</p>
+              <h3>区間リピート</h3>
+            </div>
+            <button id="repeat-toggle" class="repeat-toggle" type="button" aria-pressed="false" disabled>
+              <span class="toggle-knob"></span>
+              <span id="repeat-status">OFF</span>
+            </button>
+          </div>
+          <div class="ab-points">
+            <div class="point">
+              <span class="point-label"><i class="point-dot point-a"></i>A地点</span>
+              <span id="point-a-time" class="point-time">未設定</span>
+              <button id="set-a-button" type="button" class="point-button" disabled>Aを設定</button>
+            </div>
+            <div class="point-divider" aria-hidden="true"></div>
+            <div class="point">
+              <span class="point-label"><i class="point-dot point-b"></i>B地点</span>
+              <span id="point-b-time" class="point-time">未設定</span>
+              <button id="set-b-button" type="button" class="point-button" disabled>Bを設定</button>
+            </div>
+          </div>
+          <p id="repeat-hint" class="repeat-hint">再生位置を選んでA・B地点を設定してください。</p>
+        </div>
+      </section>
+
+      <section class="library-card" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div>
+            <p class="section-label">YOUR LIBRARY</p>
+            <h2 id="library-title">音声ファイル</h2>
+          </div>
+          <span id="file-count" class="file-count">0件</span>
+        </div>
+        <label class="file-picker" for="file-input">
+          <span class="upload-icon" aria-hidden="true">＋</span>
+          <span class="picker-copy"><strong>音声ファイルを選ぶ</strong><small>MP3、M4A、WAV、AACに対応</small></span>
+          <span class="picker-arrow" aria-hidden="true">›</span>
+        </label>
+        <input id="file-input" class="visually-hidden" type="file" accept=".mp3,.m4a,.wav,.aac,audio/mpeg,audio/mp4,audio/wav,audio/aac" multiple>
+        <ul id="file-list" class="file-list" aria-label="選択した音声ファイル"></ul>
+        <p id="empty-library" class="empty-library">選択したファイルはこの端末内で再生されます。ファイルがサーバーに送信されることはありません。</p>
+      </section>
+
+      <footer class="footer-note">
+        <span class="offline-dot" aria-hidden="true"></span>
+        <span>アプリをインストールすると、オフラインでも利用できます</span>
+      </footer>
+      <audio id="audio" preload="metadata"></audio>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

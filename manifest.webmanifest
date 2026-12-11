@@ -1,0 +1,26 @@
+{
+  "name": "ことばプレーヤー - オフライン語学学習",
+  "short_name": "ことばプレーヤー",
+  "description": "端末内の音声ファイルで学べる、オフライン対応の語学学習プレーヤー",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f5",
+  "theme_color": "#123c35",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
